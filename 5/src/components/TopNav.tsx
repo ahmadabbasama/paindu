@@ -10,7 +10,6 @@ interface TopNavProps {
 export const TopNav: React.FC<TopNavProps> = ({ onSelectCategory, selectedCategory }) => {
   const { cart, wishlist, setIsCartOpen, setIsAddPaintingOpen } = useShop();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const totalCartItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -24,47 +23,42 @@ export const TopNav: React.FC<TopNavProps> = ({ onSelectCategory, selectedCatego
 
   return (
     <>
-      {/* Top Banner with Colorful Accent */}
-      <div className="bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 text-white text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 shadow-sm">
-        <Sparkles className="w-3.5 h-3.5 animate-pulse text-yellow-300" />
+      {/* Top Banner with Vibrant Palette Accent */}
+      <div className="bg-gradient-to-r from-red-600 via-rose-600 to-stone-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 shadow-sm">
+        <Sparkles className="w-3.5 h-3.5 animate-pulse text-amber-300" />
         <span>Hand-Painted Art & Custom Portraits • Delivering Across GIKI & Pakistan 🎨</span>
       </div>
 
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`sticky top-0 z-45 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-xs py-3 border-b border-rose-100'
+            ? 'bg-white/95 backdrop-blur-md shadow-xs py-3 border-b border-red-100'
             : 'bg-[#FBFBFA] py-5 border-b border-[#EAE8E3]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo & Brand */}
+          {/* Logo & Brand using exact LP shape */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => {
                 onSelectCategory('all');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-2.5 group text-left cursor-pointer"
+              className="flex items-center gap-3 group text-left cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 to-indigo-600 p-0.5 shadow-md group-hover:scale-105 transition-transform">
-                <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center overflow-hidden">
-                  <img
-                    src="/assets/logo.png"
-                    alt="Paint Labs Logo"
-                    className="w-full h-full object-contain p-1"
-                    onError={(e) => {
-                      // Fallback if image path resolves differently
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                  />
-                </div>
+              <div className="w-11 h-11 rounded-xl bg-white p-1.5 shadow-md border border-stone-200 group-hover:scale-105 transition-transform flex items-center justify-center">
+                <svg viewBox="0 0 500 500" className="w-full h-full object-contain" aria-label="Paint Labs LP Logo">
+                  {/* Red Letter P */}
+                  <path d="M 108 94 L 392 94 C 420 94 445 110 455 135 C 468 165 468 200 455 230 C 445 255 420 271 392 271 L 195 271 L 195 190 L 380 190 C 390 190 400 185 405 175 C 410 165 410 150 405 140 C 400 130 390 125 380 125 L 108 125 Z" fill="#D32F2F" />
+                  {/* Black Letter L */}
+                  <path d="M 108 190 L 108 406 L 330 406 L 330 341 L 173 341 L 173 190 Z" fill="#191918" />
+                </svg>
               </div>
               <div>
-                <span className="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-rose-600 transition-colors">
+                <span className="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-red-600 transition-colors flex items-center gap-1.5">
                   Paint Labs
                 </span>
-                <span className="block text-[10px] uppercase tracking-widest font-semibold text-rose-500">
+                <span className="block text-[10px] uppercase tracking-widest font-bold text-red-600">
                   Where color is made
                 </span>
               </div>
@@ -75,7 +69,7 @@ export const TopNav: React.FC<TopNavProps> = ({ onSelectCategory, selectedCatego
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsAddPaintingOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-full transition-colors border border-rose-200 cursor-pointer shadow-xs"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors border border-red-200 cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Painting</span>
@@ -83,12 +77,12 @@ export const TopNav: React.FC<TopNavProps> = ({ onSelectCategory, selectedCatego
 
             <button
               onClick={() => onSelectCategory('wishlist')}
-              className="relative p-2.5 text-gray-700 hover:text-rose-600 rounded-full hover:bg-rose-50 transition-colors cursor-pointer"
+              className="relative p-2.5 text-gray-700 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors cursor-pointer"
               aria-label="Wishlist"
             >
               <Heart className="w-5 h-5" />
               {wishlist.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                <span className="absolute top-1 right-1 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
                   {wishlist.length}
                 </span>
               )}
@@ -96,7 +90,7 @@ export const TopNav: React.FC<TopNavProps> = ({ onSelectCategory, selectedCatego
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-gray-900 to-gray-800 hover:from-rose-600 hover:to-indigo-600 text-white text-xs font-semibold rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+              className="relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-stone-900 to-red-700 hover:from-red-700 hover:to-stone-900 text-white text-xs font-semibold rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden sm:inline">Bag</span>
